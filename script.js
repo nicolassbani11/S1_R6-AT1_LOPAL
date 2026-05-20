@@ -1,49 +1,44 @@
-let person = [];
 
-for (let i = 0; i < 1; i++) {
- let nome 
 
- while (true) {
-    nome = prompt ("coloque o nome do personagem:")
-   if (nome.trim() === "") {
-    alert ("nome inválido")
-   } else {
-       break
-   }
- }
+let produtos = [];
+let soma = 0;
 
- let obra
-  while (true) {
-    obra = prompt ("coloque o nome da obra:")
-    if (obra.trim() === "") {
-      alert ("obra inválida")
-    } else {
-      break
+for (let i = 0; i < 5; i++){
+    let nome; 
+
+    while (true) {
+        nome = prompt("coloque nome do produto:");
+       
+        if (nome.trim() == "") {
+            alert("Nome inválido!")
+        }else {
+            break; 
+        }
     }
-  }
 
-  let tipo 
-  while (true) {
-    tipo = prompt ("coloque o tipo da obra :")
-    if (tipo.trim() === "") {
-      alert ("tipo inválido")
-    } else {
-      break
+    let precoProduto;
+
+    while (true) {
+        precoProduto = Number(prompt("coloque preço do produto:"));
+        if (isNaN(precoProduto)) {
+            alert("Você não digitou um número!");
+        } else {
+            break;
+        }
     }
-  }
-  person[i] = {
-    nomePerson: nome,
-    obraPerson: obra,
-    tipoPerson: tipo
-  }
+    produtos [i] = {
+        nomeProduto:nome,
+        precoProduto:precoProduto 
+    }
 }
 
-let mensagem = "Personagens cadastrados:\n\n";
+let mensagem = "====== Produtos ======\n\n";
 
-for (let i = 0; i < person.length; i++) {
-    mensagem += "nome: " + person[i].nomePerson + "\n";
-    mensagem += "obra: " + person[i].obraPerson + "\n";
-    mensagem += "tipo: " + person[i].tipoPerson + "\n\n";
+for (let i = 0; i < produtos.length; i++) {
+    mensagem += "Produto: " + produtos[i].nomeProduto + "\n" 
+    mensagem += "Preço: " + produtos[i].precoProduto + "\n";
+    mensagem += "-----------------------------\n";
+    soma += produtos[i].precoProduto;
 }
-
-alert (mensagem);
+mensagem += "Total: " + soma.toFixed(2) + "\n";
+alert(mensagem);
